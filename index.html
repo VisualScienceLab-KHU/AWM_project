@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="description"
+        content="Rethinking Prototype-based Similarity Learning for Few-Shot Object Detection">
+  <meta name="keywords" content="Object Detection and Recognition, Few-shot Learning, Prototype-based Similarity Learning">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Rethinking Prototype-based Similarity Learning for Few-Shot Object Detection</title>
+
+  <!-- Global site tag (gtag.js) - Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PYVRSFMDRL"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-PYVRSFMDRL');
+  </script>
+
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+
+  <link rel="stylesheet" href="./static/css/bulma.min.css">
+  <link rel="stylesheet" href="./static/css/bulma-carousel.min.css">
+  <link rel="stylesheet" href="./static/css/bulma-slider.min.css">
+  <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="./static/css/index.css">
+  <link rel="icon" href="./static/images/favicon.svg">
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script defer src="./static/js/fontawesome.all.min.js"></script>
+  <script src="./static/js/bulma-carousel.min.js"></script>
+  <script src="./static/js/bulma-slider.min.js"></script>
+  <script src="./static/js/index.js"></script>
+</head>
+
+<body>
+
+<!-- =========================
+     HERO
+     ========================= -->
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+
+          <h1 class="title is-1 publication-title">
+            Rethinking Prototype-based Similarity<br>
+            Learning for Few-Shot Object Detection
+          </h1>
+
+          <p class="conference-name">
+            ECCV 2026 <!-- <span style="color: #1bdc14; font-weight: 600;"></span> -->
+          </p>
+
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">
+              <a href="https://heokunho.github.io/">KunHo Heo</a>*,
+            </span>
+            <span class="author-block">
+              <a href="https://tmdwo8814.github.io/">Seungjae Kim</a>*,
+            </span>
+            <span class="author-block">
+              <a href="https://wklee0607.github.io/">Wongyu Lee</a>*,
+            </span>
+            <span class="author-block">
+              <a href="https://spoiuy3.github.io/">SuYeon Kim</a>,
+            </span>
+            <span class="author-block">
+              <a href="https://myeongahcho.netlify.app/">MyeongAh Cho</a>†
+            </span>
+          </div>
+
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">Kyung Hee University, Republic of Korea</span>
+          </div>
+
+          <div class="is-size-6" style="margin-top: 0.35rem;">
+            *Equal Contribution&nbsp;&nbsp;&nbsp;&nbsp;†Corresponding Author
+          </div>
+
+          <div class="column has-text-centered" style="margin-top: 0.75rem;">
+            <div class="publication-links">
+              <span class="link-block">
+                <a href="https://arxiv.org/abs/2606.23069"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="fas fa-book-open"></i></span>
+                  <span>ArXiv</span>
+                </a>
+              </span>
+
+              <span class="link-block">
+                <a href="https://eccv.ecva.net/virtual/2026/poster/5171"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="fas fa-file-pdf"></i></span>
+                  <span>Paper</span>
+                </a>
+              </span>
+
+              <span class="link-block">
+                <a href="https://github.com/VisualScienceLab-KHU/ReSet"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="fab fa-github"></i></span>
+                  <span>Code</span>
+                </a>
+              </span>
+            </div>
+          </div>
+
+          <!-- Balanced tagline (MoTAR + CORE), with CORE weight in wording (no highlight here) -->
+          <p class="tagline">
+            TL;DR: <b>ReSet</b> resolves <b>class confusion</b> and <b>imprecise localization</b> in prototype-based few-shot object detection by constructing text-anchored semantic prototypes and refining boxes with stage-aligned hierarchical ViT features.
+          </p>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- =========================
+     TEASER / FRAMEWORK (temporary: use Fig.2; later: teaser gif)
+     ========================= -->
+<section class="section section-tight teaser-hero">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <figure class="image">
+          <!-- TEMP now: teaser.jpeg (Figure 2). LATER: change to teaser.gif -->
+          <img class="figure-wide" src="./static/images/figure1.png" alt="SeDiR teaser">
+        </figure>
+        <p class="figure-caption">
+          An overview of <b>ReSet</b>. Recent prototype-based similarity learning methods construct class prototypes solely from visual support features, often suffering from inter-class similarity margin collapse and insufficient visual cues for localization. ReSet addresses these problems by leveraging text features as semantic anchors to retain only co-activated semantic channels, enlarging inter-class similarity margins for better class separation, and injecting hierarchical ViT features into autoregressive regression stages for precise localization.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- =========================
+     ABSTRACT
+     ========================= -->
+<section class="section section-alt">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>
+            Few-shot object detection aims to detect novel object categories from only a few labeled examples, avoiding costly large-scale annotation. Recent prototype-based similarity learning approaches enable training-free adaptation by matching query features with class prototypes. However, they suffer from two fundamental limitations: (i) <b>class confusion</b> arising from inter-class similarity margin collapse, and (ii) <b>insufficient visual cues</b> for precise localization, as similarity scores capture only class-level semantic affinity while providing limited spatial information. To address these issues, we introduce two complementary components. <b>Text-Anchored Semantic Mask (TSMa)</b> leverages class-level text features as semantic anchors to identify semantically aligned channels through channel-wise interaction between visual and text features. By suppressing style-induced spurious responses and emphasizing class-intrinsic signals, TSMa enlarges inter-class similarity margins and mitigates class confusion. We further propose <b>Stage-Aligned Hierarchical Autoregressive Regression (SHARe)</b>, which reformulates localization as a hierarchical autoregressive process that progressively refines bounding boxes across multiple stages. SHARe leverages the layer-wise characteristics of ViT representations by aligning feature abstraction levels with regression stages: deeper layers guide early coarse localization, while shallower layers rich in edge and texture cues refine spatial details in later stages. Experiments on COCO demonstrate a new state of the art, outperforming the previous best by <b>+10.1 nAP</b>, with extensive analysis validating each component.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- =========================
+     CORE CONTRIBUTIONS
+     ========================= -->
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3 has-text-centered">Core Contributions</h2>
+        <div class="content">
+          <ol>
+            <li>
+              We identify two fundamental bottlenecks of prototype-based similarity learning in few-shot object detection: <b>inter-class similarity margin collapse causing class confusion</b>, and <b>insufficient visual cues for precise localization</b>.
+            </li>
+            <li>
+              We propose <b>Text-Anchored Semantic Mask (TSMa)</b>, which leverages text features as semantic anchors to identify semantically co-activated channels, suppress style-induced spurious responses, and construct class-discriminative Semantic Prototypes.
+            </li>
+            <li>
+              We introduce <b>Stage-Aligned Hierarchical Autoregressive Regression (SHARe)</b>, which reformulates localization as progressive box refinement by injecting hierarchical ViT features in a stage-aligned manner, from high-level semantic cues to low-level spatial details.
+            </li>
+            <li>
+              Extensive experiments on COCO and Pascal VOC demonstrate state-of-the-art performance across one-shot and 10/30-shot settings, validating the effectiveness of text-anchored semantic prototypes and hierarchical autoregressive localization for prototype-based FSOD.
+            </li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- =========================
+     MOTIVATION / PARADIGM FIGURE (PDF Fig.1)
+     ========================= -->
+<section class="section section-alt">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Why Should We Rethink Prototype-based Similarity Learning?</h2>
+
+        <div class="content has-text-justified">
+          <p>
+            Prior few-shot object detection methods often require fine-tuning on scarce novel-class examples, which can lead to instability and overfitting. Prototype-based similarity learning avoids this by using query–prototype similarity for training-free novel-class detection, but it over-relies on visual-only similarity for both classification and localization. Visual-only prototypes can contain style-related or instance-specific cues shared across categories, narrowing inter-class similarity margins and causing class confusion. Moreover, similarity scores mainly capture semantic affinity, not the spatial evidence needed to localize object boundaries, shapes, and scales. ReSet rethinks this paradigm by constructing text-anchored Semantic Prototypes to make similarity more class-discriminative, and by injecting hierarchical ViT features to recover spatial cues for precise box refinement.
+          </p>
+          <p>
+            The analysis below illustrates these two bottlenecks. Visual-only similarity produces small gaps between the top-ranked class and competing classes, whereas ReSet enlarges the margin by suppressing ambiguous prototype responses. In addition, layer-wise ViT visualizations show that localization-relevant cues are distributed across depth: deeper layers capture semantic context, while shallower layers preserve spatial details such as edges and textures.
+          </p>
+
+          <figure class="image">
+            <img class="figure-wide" src="./static/images/figure2.png" alt="WVAD paradigms comparison">
+          </figure>
+          <p class="figure-caption">
+            Comparison of average query–prototype similarity scores. ReSet produces a larger gap between the top-ranked prototype and competing class prototypes, indicating improved inter-class separability and reduced class confusion.
+          </p>
+          
+          <figure class="image">
+            <img class="figure-wide" src="./static/images/figure2_1.png" alt="WVAD paradigms comparison">
+          </figure>
+          <p class="figure-caption">
+            Layer-wise ViT visualizations showing the distribution of localization-relevant cues across different network depths.
+          </p>
+
+          <!-- (1/2) only: highlight a single key sentence about CORE -->
+          <p class="note-box note-core">
+            <span class="hl-core"><b>Key point:</b> the central issue is not prototype-based similarity itself, but <b>relying on visual-only similarity for both classification and localization</b>. ReSet makes similarity more class-discriminative with text-anchored Semantic Prototypes, and complements similarity-only localization with hierarchical ViT visual cues for progressive box refinement.</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================
+     MOTIVATION / PARADIGM FIGURE (PDF Fig.1)
+     ========================= -->
+<!-- <section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Why Prototype-based Similarity Needs Semantic and Spatial Evidence</h2>
+
+        <div class="content has-text-justified">
+          <p>
+            We analyze prototype-based similarity learning and observe that visual-only prototypes fail to form sufficiently separated class evidence. Competing categories often obtain comparable similarity scores, leading to a collapsed margin between the target class and visually similar classes. As a result, the detector may assign incorrect class labels even when the object region is well captured. We further observe that similarity-based localization lacks the spatial evidence needed to resolve object boundaries, since similarity scores mainly encode semantic affinity rather than shape, scale, or boundary cues. These observations confirm that the failure of prototype-based FSOD is not a random side effect, but a systematic bottleneck caused by relying on visual-only similarity for both classification and localization.
+          </p>
+
+        <figure class="image">
+          <img class="figure-wide" src="./static/images/figure2.png" alt="WVAD paradigms comparison">
+        </figure>
+        <p class="figure-caption">
+          Comparison of average query–prototype similarity scores. ReSet produces a larger gap between the top-ranked prototype and competing class prototypes, indicating improved inter-class separability and reduced class confusion.
+        </p>
+        <figure class="image">
+          <img class="figure-wide" src="./static/images/figure2_1.png" alt="WVAD paradigms comparison">
+        </figure>
+        <p class="figure-caption">
+          Layer-wise visualization of ViT features. ViT representations provide complementary cues across depth, where deeper layers capture semantic context and shallower layers preserve spatial details, motivating hierarchical feature injection for precise localization.
+        </p>
+      </div>
+    </div>
+  </div>
+</section> -->
+
+
+<!-- =========================
+     PROPOSED METHOD
+     ========================= -->
+<section class="section section-alt">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3 has-text-centered">Proposed Method</h2>
+
+        <div class="content has-text-justified">
+          <p>
+            ReSet follows a simple principle: <b>build class-discriminative evidence for what to detect</b> and <b>progressively recover spatial evidence for where to localize</b>. Given a few support examples, ReSet first constructs visual prototypes and refines them into Semantic Prototypes by using text features as semantic anchors. This suppresses style-induced, class-agnostic channels and enlarges inter-class similarity margins for more reliable class separation. For localization, ReSet progressively refines object boxes by injecting hierarchical ViT features, using high-level semantic cues for coarse localization and low-level spatial cues for precise boundary refinement. This design enables both robust classification and accurate localization in prototype-based few-shot object detection.
+          </p>
+        </div>
+
+        <!-- Keep this figure even if teaser is currently Fig.2 -->
+        <figure class="image">
+          <img class="figure-wide" src="./static/images/figure3.png" alt="Overall architecture of SeDiR">
+        </figure>
+        <p class="figure-caption">
+          Overall architecture of ReSet. Our framework consists of two main components: <b>Text-Anchored Semantic Mask (TSMa)</b> and <b>Stage-Aligned Hierarchical Autoregressive Regression (SHARe)</b>. TSMa constructs Semantic Prototypes by identifying channels co-activated by visual and text features, thereby mitigating inter-class similarity margin collapse and class confusion. SHARe reformulates localization as a hierarchical autoregressive refinement process, injecting multi-level ViT features in a stage-aligned manner to compensate for the limited spatial cues of similarity scores.
+        </p>
+
+        <!-- <hr class="thin-hr">
+
+        <div class="columns is-variable is-6 is-vcentered">
+          <div class="column">
+            <h3 class="title is-5">GGD: Geometry-Guided Decoder</h3>
+            <figure class="image">
+              <img src="./static/images/figure4.png" alt="GGD overview">
+            </figure>
+          </div>
+
+          <div class="column is-flex is-align-items-center">
+            <div class="content has-text-justified">
+              <p>
+                The Geometry-Guided Decoder reconstructs features using both disentangled semantic priors and local geometric evidence. Instead of decoding blindly from latent features, the decoder is softly biased toward category-consistent reconstruction pathways. This helps ensure that geometry is reconstructed according to the correct semantic identity, leading to more stable anomaly scores and more precise localization.
+              </p>
+            </div>
+          </div>
+        </div> -->
+
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- =========================
+     QUANTITATIVE (Fig.5)
+     ========================= -->
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3 has-text-centered">Quantitative Results</h2>
+
+        <div class="content has-text-justified">
+          <p>
+            ReSet achieves state-of-the-art few-shot detection performance on COCO and Pascal VOC. Compared with prior prototype-based similarity learning methods, ReSet consistently improves novel-class AP (nAP) in both 10-shot and 30-shot COCO settings. On Pascal VOC, ReSet achieves the best overall average nAP50 across three novel splits and multiple shot settings. These quantitative results demonstrate that ReSet improves classification reliability by mitigating inter-class similarity margin collapse, while enabling more precise box localization by injecting hierarchical ViT features to recover spatial cues.
+          </p>
+        </div>
+
+        <figure class="image">
+          <img class="figure-wide" src="./static/images/figure7.png" alt="Qualitative Results_real3d">
+        </figure>
+        <figure class="image">
+          <img class="figure-wide" src="./static/images/figure8.png" alt="Qualitative Results_AS">
+        </figure>
+        <p class="figure-caption">
+          Quantitative comparison on COCO (top) and Pascal VOC (bottom) few-shot object detection benchmarks. Ours (ReSet) achieves state-of-the-art performance across diverse shot settings.
+        </p>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- =========================
+     QUALITATIVE (Fig.5)
+     ========================= -->
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3 has-text-centered">Qualitative Results</h2>
+
+        <div class="content has-text-justified">
+          <p>
+            ReSet produces more reliable classification and precise localization across diverse few-shot detection scenarios. Compared with DE-ViT and PiDiViT, it corrects class-confused predictions and yields cleaner bounding boxes with fewer redundant detections. These qualitative results support the claim that TSMa mitigates inter-class similarity margin collapse, while SHARe compensates for insufficient visual cues through hierarchical ViT feature injection.
+          </p>
+        </div>
+
+        <figure class="image">
+          <img class="figure-wide" src="./static/images/figure5_1.png" alt="Qualitative Results_real3d">
+        </figure>
+        <figure class="image">
+          <img class="figure-wide" src="./static/images/figure6_1.png" alt="Qualitative Results_AS">
+        </figure>
+        <p class="figure-caption">
+          Qualitative comparison between DE-ViT, PiDiViT, and Ours (ReSet). ReSet provides more accurate classification and precise localization.
+        </p>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- =========================
+     CITATION
+     ========================= -->
+<section class="section section-alt">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3 has-text-centered">Citation</h2>
+        <div class="content">
+<pre><code>@inproceedings{heo2026rethinking,
+  title={Rethinking prototype-based similarity learning for few-shot object detection},
+  author={Heo, KunHo and Kim, Seungjae and Lee, Wongyu and Kim, SuYeon and Cho, MyeongAh},
+  booktitle={European Conference on Computer Vision},
+  pages={554--571},
+  year={2026},
+  organization={Springer}
+}</code></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<footer class="footer">
+  <div class="content has-text-centered">
+    <p class="is-size-7">
+      © 2026 ReSet Project Page.
+    </p>
+  </div>
+</footer>
+
+</body>
+</html>
