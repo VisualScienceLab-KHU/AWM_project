@@ -97,7 +97,7 @@
               </span>
 
               <span class="link-block">
-                <a href="https://github.com/VisualScienceLab-KHU/ReSet"
+                <a href="https://github.com/VisualScienceLab-KHU/AWM"
                    class="external-link button is-normal is-rounded is-dark">
                   <span class="icon"><i class="fab fa-github"></i></span>
                   <span>Code</span>
@@ -108,7 +108,8 @@
 
           <!-- Balanced tagline (MoTAR + CORE), with CORE weight in wording (no highlight here) -->
           <p class="tagline">
-            TL;DR: <b>ReSet</b> resolves <b>class confusion</b> and <b>imprecise localization</b> in prototype-based few-shot object detection by constructing text-anchored semantic prototypes and refining boxes with stage-aligned hierarchical ViT features.
+            <p class="tagline">
+              TL;DR: <b>AWM</b> resolves <b>alignment ambiguity</b> in sound source localization by selectively filtering scene-relevant components from noisy audio and progressively aligning them with the visual sound source.
           </p>
 
         </div>
@@ -130,7 +131,7 @@
           <img class="figure-wide" src="./static/images/figure1.png" alt="SeDiR teaser">
         </figure>
         <p class="figure-caption">
-          An overview of <b>ReSet</b>. Recent prototype-based similarity learning methods construct class prototypes solely from visual support features, often suffering from inter-class similarity margin collapse and insufficient visual cues for localization. ReSet addresses these problems by leveraging text features as semantic anchors to retain only co-activated semantic channels, enlarging inter-class similarity margins for better class separation, and injecting hierarchical ViT features into autoregressive regression stages for precise localization.
+          An overview of <b>AWM</b>. Recent sound source localization methods encode the entire audio signal into a single global representation and directly align it with visual features, often suffering from alignment ambiguity and unstable audio-visual correspondence under noisy acoustic conditions. AWM addresses these problems by using visual cues to retain only scene-relevant components in the audio and progressively aligning them to establish accurate correspondence with the true sound source for precise localization.
         </p>
       </div>
     </div>
@@ -148,7 +149,7 @@
         <h2 class="title is-3">Abstract</h2>
         <div class="content has-text-justified">
           <p>
-            Few-shot object detection aims to detect novel object categories from only a few labeled examples, avoiding costly large-scale annotation. Recent prototype-based similarity learning approaches enable training-free adaptation by matching query features with class prototypes. However, they suffer from two fundamental limitations: (i) <b>class confusion</b> arising from inter-class similarity margin collapse, and (ii) <b>insufficient visual cues</b> for precise localization, as similarity scores capture only class-level semantic affinity while providing limited spatial information. To address these issues, we introduce two complementary components. <b>Text-Anchored Semantic Mask (TSMa)</b> leverages class-level text features as semantic anchors to identify semantically aligned channels through channel-wise interaction between visual and text features. By suppressing style-induced spurious responses and emphasizing class-intrinsic signals, TSMa enlarges inter-class similarity margins and mitigates class confusion. We further propose <b>Stage-Aligned Hierarchical Autoregressive Regression (SHARe)</b>, which reformulates localization as a hierarchical autoregressive process that progressively refines bounding boxes across multiple stages. SHARe leverages the layer-wise characteristics of ViT representations by aligning feature abstraction levels with regression stages: deeper layers guide early coarse localization, while shallower layers rich in edge and texture cues refine spatial details in later stages. Experiments on COCO demonstrate a new state of the art, outperforming the previous best by <b>+10.1 nAP</b>, with extensive analysis validating each component.
+            Sound Source Localization (SSL) aims to identify sound-emitting regions in an image given an audio-image pair. Most existing approaches encode the entire audio signal into a single global representation and align it with local visual features via contrastive learning. However, real-world audio signals contain semantically heterogeneous components, such as background noise and ambient sounds, which are often not visually grounded in the scene and are indiscriminately treated as alignment signals in conventional frameworks. This results in <b>alignment ambiguity</b>, leading to unstable audio-visual correspondence and degraded localization performance. To address this limitation, a two-component learning framework is introduced to selectively regulate the contribution of audio components to audio-visual alignment. <b>Visual-Guided Selective Perception (VGSP)</b> performs selective feature reweighting conditioned on visual cues, preserving scene-consistent audio candidates within the global audio representation while suppressing scene-irrelevant components. Building on these scene-level candidate representations, <b>Coarse-to-Fine Semantic Alignment (CFSA)</b> introduces a dedicated alignment objective that progressively enforces alignment consistency, encouraging audio components corresponding to the true sound source to form strong audio-visual correspondences. By explicitly controlling which audio components participate in alignment, the proposed framework enables stable and fine-grained audio-visual correspondence under heterogeneous acoustic conditions. Extensive experiments on <b>six benchmarks</b>—Flickr-SoundNet-Test, VGG-SS, Extended Flickr, Extended VGG-SS, AVSBench, and VPO—demonstrate strong and stable localization performance across diverse acoustic conditions, with consistent improvements over state-of-the-art methods in most settings.
           </p>
         </div>
       </div>
@@ -168,16 +169,16 @@
         <div class="content">
           <ol>
             <li>
-              We identify two fundamental bottlenecks of prototype-based similarity learning in few-shot object detection: <b>inter-class similarity margin collapse causing class confusion</b>, and <b>insufficient visual cues for precise localization</b>.
+              We identify a fundamental bottleneck in sound source localization: encoding entire audio signals into a global representation mixes visually ungrounded components into alignment, causing <b>alignment ambiguity</b> and <b>unstable audio-visual correspondence</b>.
             </li>
             <li>
-              We propose <b>Text-Anchored Semantic Mask (TSMa)</b>, which leverages text features as semantic anchors to identify semantically co-activated channels, suppress style-induced spurious responses, and construct class-discriminative Semantic Prototypes.
+              We propose <b>Visual-Guided Selective Perception (VGSP)</b>, which refines the audio representation under visual guidance to selectively preserve scene-consistent audio candidates while suppressing background noise.
             </li>
             <li>
-              We introduce <b>Stage-Aligned Hierarchical Autoregressive Regression (SHARe)</b>, which reformulates localization as progressive box refinement by injecting hierarchical ViT features in a stage-aligned manner, from high-level semantic cues to low-level spatial details.
+              We introduce <b>Coarse-to-Fine Semantic Alignment (CFSA)</b>, which progressively shifts the alignment focus from the scene level to the source level, guiding the preserved scene-consistent candidates to align accurately with the <b>true sound source</b>.
             </li>
             <li>
-              Extensive experiments on COCO and Pascal VOC demonstrate state-of-the-art performance across one-shot and 10/30-shot settings, validating the effectiveness of text-anchored semantic prototypes and hierarchical autoregressive localization for prototype-based FSOD.
+              Extensive experiments across six benchmarks, including open-set and severe acoustic noise settings, demonstrate consistent improvements over prior state-of-the-art methods, validating the effectiveness of selective audio refinement and progressive alignment.
             </li>
           </ol>
         </div>
