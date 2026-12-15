@@ -195,33 +195,33 @@
   <div class="container is-max-desktop">
     <div class="columns is-centered has-text-centered">
       <div class="column is-four-fifths">
-        <h2 class="title is-3">Why Should We Rethink Prototype-based Similarity Learning?</h2>
+        <h2 class="title is-3">Why Should We Selectively Align Audio-Visual Representations?</h2>
 
         <div class="content has-text-justified">
           <p>
-            Prior few-shot object detection methods often require fine-tuning on scarce novel-class examples, which can lead to instability and overfitting. Prototype-based similarity learning avoids this by using query–prototype similarity for training-free novel-class detection, but it over-relies on visual-only similarity for both classification and localization. Visual-only prototypes can contain style-related or instance-specific cues shared across categories, narrowing inter-class similarity margins and causing class confusion. Moreover, similarity scores mainly capture semantic affinity, not the spatial evidence needed to localize object boundaries, shapes, and scales. ReSet rethinks this paradigm by constructing text-anchored Semantic Prototypes to make similarity more class-discriminative, and by injecting hierarchical ViT features to recover spatial cues for precise box refinement.
+            Most existing sound source localization methods encode the entire audio signal into a single global representation and align it directly with visual features. However, real-world audio contains heterogeneous components—such as background noise, reverberation, or ambient sounds—that are unrelated to the target sound source. Including these <b>source-irrelevant components</b> introduces alignment ambiguity, causing prior models to co-activate background regions or miss the sounding object altogether.
           </p>
           <p>
-            The analysis below illustrates these two bottlenecks. Visual-only similarity produces small gaps between the top-ranked class and competing classes, whereas ReSet enlarges the margin by suppressing ambiguous prototype responses. In addition, layer-wise ViT visualizations show that localization-relevant cues are distributed across depth: deeper layers capture semantic context, while shallower layers preserve spatial details such as edges and textures.
+            To diagnose this bottleneck, we orthogonally project the global audio embedding onto the ground-truth visual source feature and measure the energy ratio of the source-aligned component. Our analysis on VGG-SS reveals that baseline models retain a low source-aligned energy ratio even after convergence, whereas increasing the proportion of source-aligned components consistently improves both cIoU and AUC.
           </p>
 
           <figure class="image">
             <img class="figure-wide" src="./static/images/figure2.png" alt="WVAD paradigms comparison">
           </figure>
           <p class="figure-caption">
-            Comparison of average query–prototype similarity scores. ReSet produces a larger gap between the top-ranked prototype and competing class prototypes, indicating improved inter-class separability and reduced class confusion.
+            Failure cases of prior SSL methods (FNAC, ACL-SSL) when target sounds (red) coexist with background noise (blue).
           </p>
           
           <figure class="image">
             <img class="figure-wide" src="./static/images/figure2_1.png" alt="WVAD paradigms comparison">
           </figure>
           <p class="figure-caption">
-            Layer-wise ViT visualizations showing the distribution of localization-relevant cues across different network depths.
+            Diagnostic analysis on VGG-SS showing that a higher source-aligned energy ratio directly drives better localization performance.
           </p>
 
           <!-- (1/2) only: highlight a single key sentence about CORE -->
           <p class="note-box note-core">
-            <span class="hl-core"><b>Key point:</b> the central issue is not prototype-based similarity itself, but <b>relying on visual-only similarity for both classification and localization</b>. ReSet makes similarity more class-discriminative with text-anchored Semantic Prototypes, and complements similarity-only localization with hierarchical ViT visual cues for progressive box refinement.</span>
+            <span class="hl-core"><b>Key point:</b> the central issue is not audio-visual alignment itself, but <b>aligning entire global audio representations indiscriminately without suppressing source-irrelevant components</b>. AWM addresses this by first preserving scene-consistent audio candidates under visual guidance, and then progressively narrowing the alignment focus toward the true sound source.</span>
           </p>
         </div>
       </div>
@@ -272,16 +272,16 @@
 
         <div class="content has-text-justified">
           <p>
-            ReSet follows a simple principle: <b>build class-discriminative evidence for what to detect</b> and <b>progressively recover spatial evidence for where to localize</b>. Given a few support examples, ReSet first constructs visual prototypes and refines them into Semantic Prototypes by using text features as semantic anchors. This suppresses style-induced, class-agnostic channels and enlarges inter-class similarity margins for more reliable class separation. For localization, ReSet progressively refines object boxes by injecting hierarchical ViT features, using high-level semantic cues for coarse localization and low-level spatial cues for precise boundary refinement. This design enables both robust classification and accurate localization in prototype-based few-shot object detection.
+            AWM follows a simple principle: <b>selectively preserve scene-consistent audio candidates</b> and <b>progressively sharpen alignment toward the true sound source</b>. Given an audio-image pair, AWM first refines the audio representation by orthogonally decomposing it along the visual scene direction and reweighting components via <b>Visual-Guided Selective Perception (VGSP)</b>. This suppresses source-irrelevant background noise and retains scene-consistent audio candidates prior to alignment. For cross-modal matching, AWM applies <b>Coarse-to-Fine Semantic Alignment (CFSA)</b>, which couples contrastive and mean squared error objectives with a learnable temperature to gradually shift the alignment focus from coarse scene-level semantics to fine source-level correspondence. This two-stage design enables both noise-resilient audio representation and accurate sound source localization under heterogeneous acoustic conditions.
           </p>
         </div>
 
         <!-- Keep this figure even if teaser is currently Fig.2 -->
         <figure class="image">
-          <img class="figure-wide" src="./static/images/figure3.png" alt="Overall architecture of SeDiR">
+          <img class="figure-wide" src="./static/images/figure3.png" alt="Overall architecture of AWM">
         </figure>
         <p class="figure-caption">
-          Overall architecture of ReSet. Our framework consists of two main components: <b>Text-Anchored Semantic Mask (TSMa)</b> and <b>Stage-Aligned Hierarchical Autoregressive Regression (SHARe)</b>. TSMa constructs Semantic Prototypes by identifying channels co-activated by visual and text features, thereby mitigating inter-class similarity margin collapse and class confusion. SHARe reformulates localization as a hierarchical autoregressive refinement process, injecting multi-level ViT features in a stage-aligned manner to compensate for the limited spatial cues of similarity scores.
+          Overall architecture of AWM. Our framework consists of two main components: <b>Visual-Guided Selective Perception (VGSP)</b> and <b>Coarse-to-Fine Semantic Alignment (CFSA)</b>. VGSP refines the audio token under visual scene guidance to preserve scene-consistent audio candidates while suppressing source-irrelevant background noise before conditioning the grounder. CFSA progressively tightens audio-visual alignment across token, image, and feature levels using a learnable temperature, guiding the refined audio representation to form precise correspondence with the true sound source.
         </p>
 
         <!-- <hr class="thin-hr">
@@ -320,18 +320,15 @@
 
         <div class="content has-text-justified">
           <p>
-            ReSet achieves state-of-the-art few-shot detection performance on COCO and Pascal VOC. Compared with prior prototype-based similarity learning methods, ReSet consistently improves novel-class AP (nAP) in both 10-shot and 30-shot COCO settings. On Pascal VOC, ReSet achieves the best overall average nAP50 across three novel splits and multiple shot settings. These quantitative results demonstrate that ReSet improves classification reliability by mitigating inter-class similarity margin collapse, while enabling more precise box localization by injecting hierarchical ViT features to recover spatial cues.
+            AWM achieves strong and stable sound source localization performance across six audio-visual benchmarks. Compared with prior global-alignment methods, AWM consistently improves cIoU and AUC on both standard (VGG-SS, Flickr-SoundNet) and open-set (Heard/Unheard-110) evaluations. On zero-shot segmentation (AVSBench, VPO) and extended mismatch benchmarks, AWM achieves superior single-source accuracy while effectively suppressing false-positive activations. These quantitative results demonstrate that AWM suppresses source-irrelevant background noise via VGSP, while establishing precise correspondence with the true sound source via CFSA.
           </p>
         </div>
 
         <figure class="image">
           <img class="figure-wide" src="./static/images/figure7.png" alt="Qualitative Results_real3d">
         </figure>
-        <figure class="image">
-          <img class="figure-wide" src="./static/images/figure8.png" alt="Qualitative Results_AS">
-        </figure>
         <p class="figure-caption">
-          Quantitative comparison on COCO (top) and Pascal VOC (bottom) few-shot object detection benchmarks. Ours (ReSet) achieves state-of-the-art performance across diverse shot settings.
+          Quantitative comparison on standard/open-set SSL (left) and zero-shot segmentation/mismatch (right) benchmarks. Ours (AWM) achieves consistent improvements across diverse acoustic conditions.
         </p>
 
       </div>
@@ -351,7 +348,7 @@
 
         <div class="content has-text-justified">
           <p>
-            ReSet produces more reliable classification and precise localization across diverse few-shot detection scenarios. Compared with DE-ViT and PiDiViT, it corrects class-confused predictions and yields cleaner bounding boxes with fewer redundant detections. These qualitative results support the claim that TSMa mitigates inter-class similarity margin collapse, while SHARe compensates for insufficient visual cues through hierarchical ViT feature injection.
+            AWM produces more accurate and concentrated sound source localization across diverse acoustic scenarios. Compared with ACL-SSL and FNAC, it suppresses spurious background activations under noisy conditions and refrains from false localization on audio-visual mismatched pairs. These qualitative results support the claim that VGSP suppresses source-irrelevant background noise, while CFSA narrows the alignment focus onto the true sound source.
           </p>
         </div>
 
@@ -362,7 +359,7 @@
           <img class="figure-wide" src="./static/images/figure6_1.png" alt="Qualitative Results_AS">
         </figure>
         <p class="figure-caption">
-          Qualitative comparison between DE-ViT, PiDiViT, and Ours (ReSet). ReSet provides more accurate classification and precise localization.
+          Qualitative comparison between ACL-SSL, FNAC, and Ours (AWM) under mixed audio conditions (top) and stepwise module integration (bottom). AWM provides cleaner background suppression and more precise localization.
         </p>
 
       </div>
@@ -380,13 +377,12 @@
       <div class="column is-four-fifths">
         <h2 class="title is-3 has-text-centered">Citation</h2>
         <div class="content">
-<pre><code>@inproceedings{heo2026rethinking,
-  title={Rethinking prototype-based similarity learning for few-shot object detection},
-  author={Heo, KunHo and Kim, Seungjae and Lee, Wongyu and Kim, SuYeon and Cho, MyeongAh},
-  booktitle={European Conference on Computer Vision},
-  pages={554--571},
+<pre><code>@article{lee2026align,
+  title={Align What Matters: Selective Source-Oriented Audio-Visual Alignment for Sound Source Localization},
+  author={Lee, Wongyu and Kim, YoungBin and Heo, KunHo and Cho, MyeongAh},
+  journal={IEEE Transactions on Multimedia},
   year={2026},
-  organization={Springer}
+  publisher={IEEE}
 }</code></pre>
         </div>
       </div>
@@ -398,7 +394,7 @@
 <footer class="footer">
   <div class="content has-text-centered">
     <p class="is-size-7">
-      © 2026 ReSet Project Page.
+      © 2026 AWM Project Page.
     </p>
   </div>
 </footer>
